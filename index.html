@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Khayman's Arcade — 遊戲與互動作品集</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@700;900&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --bg: #0b0e17;
+      --bg-card: #131826;
+      --bg-card-hover: #192033;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(255, 255, 255, 0.22);
+      --text: #eef1f7;
+      --text-muted: #98a2b8;
+      --accent: #f0b865;
+      --radius: 16px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Noto Sans TC", -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(900px 500px at 15% -10%, rgba(112, 86, 214, 0.22), transparent 60%),
+        radial-gradient(800px 480px at 85% 0%, rgba(240, 184, 101, 0.14), transparent 55%),
+        var(--bg);
+      line-height: 1.6;
+      padding: 48px 20px 72px;
+    }
+
+    .container {
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: rgba(240, 184, 101, 0.1);
+      border: 1px solid rgba(240, 184, 101, 0.28);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: "Noto Serif TC", serif;
+      font-size: clamp(2rem, 4.5vw, 3rem);
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      margin-bottom: 10px;
+    }
+
+    .subtitle {
+      color: var(--text-muted);
+      font-size: 1rem;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+
+    .filters {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 32px;
+    }
+
+    .filter-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.03);
+      color: var(--text-muted);
+      font: inherit;
+      font-size: 0.9rem;
+      padding: 7px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-hover);
+      color: var(--text);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #141218;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-hover);
+      background: var(--bg-card-hover);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+    }
+
+    .card-banner {
+      position: relative;
+      height: 152px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      background-size: cover;
+      background-position: center;
+    }
+
+    .card-banner::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(19, 24, 38, 0.92) 0%, rgba(19, 24, 38, 0.15) 60%, transparent 100%);
+    }
+
+    .card-icon {
+      position: relative;
+      z-index: 1;
+      font-size: 3rem;
+      filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.45));
+      user-select: none;
+    }
+
+    .card-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      padding: 18px 20px 20px;
+      gap: 10px;
+    }
+
+    .card-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-title {
+      font-family: "Noto Serif TC", serif;
+      font-size: 1.28rem;
+      font-weight: 700;
+    }
+
+    .card-category {
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .card-desc {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+      flex: 1;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+
+    .tag {
+      font-size: 0.75rem;
+      color: #c8d1e6;
+      background: rgba(255, 255, 255, 0.06);
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+
+    .card-cta {
+      margin-top: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--card-accent, var(--accent));
+    }
+
+    .card-cta .arrow {
+      transition: transform 0.2s ease;
+    }
+
+    .card:hover .card-cta .arrow {
+      transform: translateX(4px);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 56px;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="eyebrow">KhaymanHung.github.io</span>
+      <h1>遊戲與互動作品集</h1>
+      <p class="subtitle">點擊下方任一作品卡片，直接在瀏覽器開玩或體驗。</p>
+    </header>
+
+    <div class="filters" id="filters" role="tablist" aria-label="作品分類篩選"></div>
+    <main class="grid" id="project-grid"></main>
+
+    <footer>
+      <span>Hosted on GitHub Pages · 持續新增中</span>
+    </footer>
+  </div>
+
+  <script>
+    /**
+     * 新增遊戲或網頁時，只需在此陣列加入一筆物件即可自動出現在首頁。
+     * 欄位說明詳見同目錄下的 HANDOFF.md。
+     */
+    const PROJECTS = [
+      {
+        id: "wuxia-chronicles",
+        title: "劍影江湖錄",
+        description: "開放世界武俠戰棋 RPG：探索江湖據點、招募隊友、修練武學秘笈與道德分支抉擇。",
+        category: "遊戲",
+        tags: ["武俠", "戰棋 RPG", "TypeScript"],
+        path: "./wuxia-chronicles/",
+        cover: "./wuxia-chronicles/assets/title-bg.jpg",
+        icon: "⚔️",
+        accent: "#f0b865",
+        gradient: "linear-gradient(135deg, #2b1d12 0%, #5c3a1d 100%)"
+      },
+      {
+        id: "cultivation",
+        title: "修真",
+        description: "修仙題材網頁遊戲，踏上問道長生的修煉之旅。",
+        category: "遊戲",
+        tags: ["修仙", "Cocos Creator"],
+        path: "./cultivation/",
+        cover: "",
+        icon: "☯️",
+        accent: "#7dd3fc",
+        gradient: "linear-gradient(135deg, #0f2036 0%, #1d4e6b 100%)"
+      },
+      {
+        id: "wheat-crown",
+        title: "WheatCrown",
+        description: "以麥穗與王冠為主題的網頁遊戲作品。",
+        category: "遊戲",
+        tags: ["網頁遊戲", "Cocos Creator"],
+        path: "./WheatCrown/",
+        cover: "",
+        icon: "🌾",
+        accent: "#fcd34d",
+        gradient: "linear-gradient(135deg, #33260f 0%, #735318 100%)"
+      },
+      {
+        id: "japanese-practice",
+        title: "JapanesePractice",
+        description: "互動式日語練習網頁，協助複習與強化日文基礎。",
+        category: "工具與練習",
+        tags: ["日語學習", "Cocos Creator"],
+        path: "./JapanesePractice/",
+        cover: "",
+        icon: "🇯🇵",
+        accent: "#fda4af",
+        gradient: "linear-gradient(135deg, #361321 0%, #6e243e 100%)"
+      }
+    ];
+
+    const filtersEl = document.getElementById("filters");
+    const gridEl = document.getElementById("project-grid");
+
+    const categories = ["全部", ...new Set(PROJECTS.map((p) => p.category))];
+    let activeCategory = "全部";
+
+    function renderFilters() {
+      filtersEl.innerHTML = "";
+      categories.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-btn" + (cat === activeCategory ? " active" : "");
+        btn.textContent = cat;
+        btn.addEventListener("click", () => {
+          activeCategory = cat;
+          renderFilters();
+          renderProjects();
+        });
+        filtersEl.appendChild(btn);
+      });
+    }
+
+    function renderProjects() {
+      gridEl.innerHTML = "";
+      const list = activeCategory === "全部"
+        ? PROJECTS
+        : PROJECTS.filter((p) => p.category === activeCategory);
+
+      list.forEach((p) => {
+        const card = document.createElement("a");
+        card.className = "card";
+        card.href = p.path;
+        if (p.accent) {
+          card.style.setProperty("--card-accent", p.accent);
+        }
+
+        const bannerStyle = p.cover
+          ? `background-image: url('${p.cover}');`
+          : `background: ${p.gradient || "linear-gradient(135deg, #1f2937, #374151)"};`;
+
+        const tagsHtml = (p.tags || [])
+          .map((t) => `<span class="tag">${t}</span>`)
+          .join("");
+
+        card.innerHTML = `
+          <div class="card-banner" style="${bannerStyle}">
+            ${p.cover ? "" : `<span class="card-icon">${p.icon || "🎮"}</span>`}
+          </div>
+          <div class="card-body">
+            <div class="card-title-row">
+              <h2 class="card-title">${p.title}</h2>
+              <span class="card-category">${p.category}</span>
+            </div>
+            <p class="card-desc">${p.description}</p>
+            <div class="card-tags">${tagsHtml}</div>
+            <span class="card-cta">開啟作品 <span class="arrow">→</span></span>
+          </div>
+        `;
+        gridEl.appendChild(card);
+      });
+    }
+
+    renderFilters();
+    renderProjects();
+  </script>
+</body>
+</html>
