@@ -1,0 +1,99 @@
+{
+  "jinchuang_yao": {
+    "id": "jinchuang_yao",
+    "name": "金創藥",
+    "category": "consumable",
+    "description": "江湖常見療傷聖藥，恢復單體生命 120 點。",
+    "price": 40,
+    "hpRestore": 120
+  },
+  "xiaohuan_dan": {
+    "id": "xiaohuan_dan",
+    "name": "小還丹",
+    "category": "consumable",
+    "description": "名門秘製丹藥，恢復單體內力 90 點。",
+    "price": 55,
+    "mpRestore": 90
+  },
+  "jiuhua_pill": {
+    "id": "jiuhua_pill",
+    "name": "九花玉露丸",
+    "category": "consumable",
+    "description": "採百花朝露煉成，恢復生命 220 點、內力 120 點並解毒。",
+    "price": 140,
+    "hpRestore": 220,
+    "mpRestore": 120,
+    "curePoison": true
+  },
+  "jiedu_dan": {
+    "id": "jiedu_dan",
+    "name": "清心解毒丹",
+    "category": "consumable",
+    "description": "驅除體內劇毒並略微恢復 50 點生命。",
+    "price": 35,
+    "hpRestore": 50,
+    "curePoison": true
+  },
+  "manual_qingyun": {
+    "id": "manual_qingyun",
+    "name": "《青雲劍譜》",
+    "category": "manual",
+    "description": "裝備修練可習得並精進【青雲劍法】，每次升級提升攻擊與御劍。",
+    "price": 180,
+    "teachesSkillId": "qingyun_sword",
+    "expPerLevel": 90
+  },
+  "manual_polang": {
+    "id": "manual_polang",
+    "name": "《破浪刀訣》",
+    "category": "manual",
+    "description": "剛猛陽剛刀譜，修練可習得【破浪狂刀】，適合陽性或調和內力。",
+    "price": 260,
+    "teachesSkillId": "polang_saber",
+    "expPerLevel": 110
+  },
+  "manual_xuanbing": {
+    "id": "manual_xuanbing",
+    "name": "《玄冰掌譜》",
+    "category": "manual",
+    "description": "寒潭古洞秘傳掌法，修練可習得大範圍冰勁【玄冰綿掌】。",
+    "price": 350,
+    "teachesSkillId": "xuanbing_palm",
+    "expPerLevel": 130
+  },
+  "manual_lieshan": {
+    "id": "manual_lieshan",
+    "name": "《烈山焚陽錄》",
+    "category": "manual",
+    "description": "至陽絕學殘卷，修練可習得毀天滅地的【烈山焚陽掌】。",
+    "price": 520,
+    "teachesSkillId": "lieshan_palm",
+    "reqAptitude": 60,
+    "expPerLevel": 160
+  },
+  "manual_jiuzhuan": {
+    "id": "manual_jiuzhuan",
+    "name": "《九轉歸元經》",
+    "category": "manual",
+    "description": "鎮世內功心法！修練可習得【九轉歸元功】並全面強化氣血內力。",
+    "price": 680,
+    "teachesSkillId": "jiuzhuan_xinfa",
+    "expPerLevel": 150
+  },
+  "manual_youming": {
+    "id": "manual_youming",
+    "name": "《幽冥影殺錄》",
+    "category": "manual",
+    "description": "詭譎刺客秘卷，修練可習得遠程附毒絕學【幽冥影殺】。",
+    "price": 380,
+    "teachesSkillId": "youming_blade",
+    "expPerLevel": 125
+  },
+  "token_jade": {
+    "id": "token_jade",
+    "name": "太玄青玉令",
+    "category": "quest",
+    "description": "太玄劍派信物，憑此令可在各大據點獲得江湖同道敬重。",
+    "price": 0
+  }
+}

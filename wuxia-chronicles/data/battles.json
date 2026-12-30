@@ -1,0 +1,99 @@
+{
+  "town_bandits": {
+    "id": "town_bandits",
+    "name": "青雲鎮除匪",
+    "description": "黑風寨的山賊闖入青雲鎮勒索商戶，拔劍相助！",
+    "bgImage": "./assets/battle-bg-bamboo.jpg",
+    "enemies": [
+      { "templateId": "bandit_grunt", "x": 7, "y": 2 },
+      { "templateId": "bandit_grunt", "x": 7, "y": 4 }
+    ],
+    "rewardSilver": 140,
+    "rewardExp": 110,
+    "rewardItems": ["jinchuang_yao", "xiaohuan_dan"],
+    "winFlag": "cleared_town_bandits",
+    "winMorality": 8,
+    "winReputation": 15,
+    "winText": "山賊抱頭鼠竄而逃！鎮上商戶連聲道謝，贈你盤纏與療傷藥，你的俠名開始在青雲鎮傳開。"
+  },
+  "kuangsheng_spar": {
+    "id": "kuangsheng_spar",
+    "name": "煙波渡切磋・鐵狂生",
+    "description": "豪爽刀客鐵狂生邀你以武會友，接下他的破浪狂刀！",
+    "bgImage": "./assets/battle-bg-bamboo.jpg",
+    "enemies": [{ "templateId": "kuangsheng_duel", "x": 7, "y": 3 }],
+    "rewardSilver": 120,
+    "rewardExp": 150,
+    "rewardItems": ["manual_polang"],
+    "winFlag": "defeated_kuangsheng",
+    "winMorality": 3,
+    "winReputation": 20,
+    "winText": "「痛快！好俊的身手！」鐵狂生哈哈大笑，將珍藏的《破浪刀訣》抄本贈你，並表示願隨你共闖江湖！"
+  },
+  "cave_trial": {
+    "id": "cave_trial",
+    "name": "寒潭古洞・守秘試煉",
+    "description": "古洞深處寒氣逼人，隱世守秘人攔住去路，欲驗你武學根基。",
+    "bgImage": "./assets/battle-bg-bamboo.jpg",
+    "enemies": [
+      { "templateId": "cave_guardian", "x": 7, "y": 3 },
+      { "templateId": "bandit_saber", "x": 8, "y": 1 }
+    ],
+    "rewardSilver": 240,
+    "rewardExp": 230,
+    "rewardItems": ["manual_xuanbing", "jiuhua_pill"],
+    "winFlag": "cleared_cave_trial",
+    "winMorality": 0,
+    "winReputation": 30,
+    "winText": "守秘人收招頷首：「後生可畏，這卷《玄冰掌譜》便託付於你了。」"
+  },
+  "heifeng_assault": {
+    "id": "heifeng_assault",
+    "name": "決戰黑風寨",
+    "description": "直搗黑風寨大本營，迎戰赤鬼寨主與精銳刀客！",
+    "bgImage": "./assets/battle-bg-bamboo.jpg",
+    "enemies": [
+      { "templateId": "bandit_boss", "x": 8, "y": 3 },
+      { "templateId": "bandit_saber", "x": 7, "y": 1 },
+      { "templateId": "bandit_grunt", "x": 7, "y": 5 }
+    ],
+    "rewardSilver": 420,
+    "rewardExp": 340,
+    "rewardItems": ["manual_lieshan", "jiuhua_pill"],
+    "winFlag": "cleared_heifeng",
+    "winMorality": 15,
+    "winReputation": 50,
+    "winText": "赤鬼寨主轟然倒地，黑風寨土崩瓦解！你在寨中寶箱尋得失傳絕學《烈山焚陽錄》！"
+  },
+  "wuhen_duel_battle": {
+    "id": "wuhen_duel_battle",
+    "name": "幽影對決・墨無痕",
+    "description": "墨無痕冷笑拔刃：「想讓我跟你走？先活著接下幽冥影殺再說。」",
+    "bgImage": "./assets/battle-bg-bamboo.jpg",
+    "enemies": [{ "templateId": "wuhen_duel", "x": 8, "y": 3 }],
+    "rewardSilver": 200,
+    "rewardExp": 260,
+    "rewardItems": ["manual_youming"],
+    "winFlag": "defeated_wuhen",
+    "winMorality": -4,
+    "winReputation": 35,
+    "winText": "墨無痕收刃入鞘，眼中閃過一絲讚許：「有意思，你的實力夠格讓我同行。」"
+  },
+  "taixuan_final": {
+    "id": "taixuan_final",
+    "name": "華山論劍・太玄劍尊試煉",
+    "description": "與當世宗師太玄劍尊切磋，驗證你一路修練的武道極致！",
+    "bgImage": "./assets/battle-bg-bamboo.jpg",
+    "enemies": [
+      { "templateId": "sword_master", "x": 8, "y": 3 },
+      { "templateId": "cave_guardian", "x": 7, "y": 1 }
+    ],
+    "rewardSilver": 800,
+    "rewardExp": 500,
+    "rewardItems": ["manual_jiuzhuan", "token_jade"],
+    "winFlag": "cleared_grandmaster",
+    "winMorality": 10,
+    "winReputation": 100,
+    "winText": "劍氣漸息，太玄劍尊朗聲長笑：「今日之後，江湖當傳頌你的名號！這部《九轉歸元經》與太玄青玉令，實至名歸！」"
+  }
+}

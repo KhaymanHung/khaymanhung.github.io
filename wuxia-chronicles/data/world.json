@@ -1,0 +1,313 @@
+{
+  "mapImage": "./assets/map-world.jpg",
+  "roads": [
+    ["qingyun_town", "tingyu_pavilion"],
+    ["qingyun_town", "taixuan_sect"],
+    ["tingyu_pavilion", "yanbo_ferry"],
+    ["yanbo_ferry", "cold_cave"],
+    ["taixuan_sect", "cold_cave"],
+    ["cold_cave", "heifeng_fort"]
+  ],
+  "locations": [
+    {
+      "id": "qingyun_town",
+      "name": "青雲鎮",
+      "subtitle": "繁華古鎮・江湖起點",
+      "x": 0.28,
+      "y": 0.56,
+      "icon": "🏮",
+      "description": "青雲山腳下的熱鬧商鎮，客棧、藥鋪與書攤林立，也是打聽江湖傳聞的最佳去處。",
+      "actions": [
+        {
+          "id": "town_inn",
+          "label": "客棧歇息（免費回復全隊氣血內力）",
+          "description": "在青雲客棧歇息一晚，全隊氣血與內力恢復至全滿。",
+          "type": "inn"
+        },
+        {
+          "id": "town_shop",
+          "label": "百寶藥鋪與秘笈書攤",
+          "description": "購買金創藥、小還丹、九花玉露丸與各類基礎武學秘笈。",
+          "type": "shop"
+        },
+        {
+          "id": "town_event_bandits",
+          "label": "【事件】市集騷動：山賊強收保護費",
+          "description": "幾名黑風寨嘍囉正在欺壓老藥商，你可以選擇出手相助或趁火打劫。",
+          "type": "dialog",
+          "hideIfFlag": "cleared_town_bandits",
+          "speaker": "黑風寨嘍囉",
+          "portrait": "./assets/portrait-bandit.jpg",
+          "text": "「老頭，這個月的保護費再不交，老子就把你這藥攤拆了！哪來的毛頭小子，少管閒事！」",
+          "choices": [
+            {
+              "label": "拔劍相助，教訓山賊（道德 +8，進入戰鬥）",
+              "startBattleId": "town_bandits",
+              "nextText": "「好膽！兄弟們一起上！」"
+            },
+            {
+              "label": "趁亂順手牽羊拿走藥箱（道德 -12，獲得金創藥與 80 兩）",
+              "moralityDelta": -12,
+              "silverDelta": 80,
+              "giveItemId": "jinchuang_yao",
+              "setFlag": "stole_town_chest",
+              "nextText": "你趁眾人混亂之際摸走一袋銀兩與藥品，雖然手頭寬裕了不少，但鎮民看你的眼神多了幾分疏離……"
+            }
+          ]
+        },
+        {
+          "id": "town_re_bandits",
+          "label": "【練功】巡邏鎮外竹林（重溫實戰）",
+          "description": "與流竄的山賊交手，累積實戰經驗與修練秘笈熟練度。",
+          "type": "battle",
+          "reqFlag": "cleared_town_bandits",
+          "battleId": "town_bandits"
+        }
+      ]
+    },
+    {
+      "id": "tingyu_pavilion",
+      "name": "聽雨軒",
+      "subtitle": "幽靜竹莊・醫毒名宿",
+      "x": 0.45,
+      "y": 0.76,
+      "icon": "🎋",
+      "description": "臨水而築的雅緻竹樓，醫毒雙絕「蘇妙音」在此採藥煉丹，常接濟江湖傷者。",
+      "actions": [
+        {
+          "id": "meet_miaoyin",
+          "label": "拜訪蘇妙音（招募醫毒隊友）",
+          "description": "與蘇妙音切磋醫道、邀請她加入隊伍。",
+          "type": "dialog",
+          "hideIfFlag": "recruited_miaoyin",
+          "speaker": "蘇妙音",
+          "portrait": "./assets/portrait-miaoyin.jpg",
+          "text": "「遠來是客。聽說近來黑風寨猖獗，許多無辜百姓受傷。少俠若有心行俠仗義，妙音願隨行照料隊伍氣血。」",
+          "choices": [
+            {
+              "label": "誠摯邀請蘇妙音入隊（道德 +5，蘇妙音加入隊伍）",
+              "moralityDelta": 5,
+              "recruitId": "miaoyin",
+              "setFlag": "recruited_miaoyin",
+              "nextSpeaker": "蘇妙音",
+              "nextPortrait": "./assets/portrait-miaoyin.jpg",
+              "nextText": "「那就請少俠多多指教啦！戰場上受了傷或中了毒，儘管交給我。」"
+            },
+            {
+              "label": "索取一顆九花玉露丸便離去（道德 -5）",
+              "moralityDelta": -5,
+              "giveItemId": "jiuhua_pill",
+              "nextSpeaker": "蘇妙音",
+              "nextPortrait": "./assets/portrait-miaoyin.jpg",
+              "nextText": "「這顆丹藥便贈與少俠防身吧，願你日後能走上正道。」"
+            }
+          ]
+        },
+        {
+          "id": "tingyu_rest",
+          "label": "在竹軒烹茶調息（免費回滿氣血內力）",
+          "description": "於聽雨軒靜坐聽雨，恢復全隊狀態。",
+          "type": "inn"
+        }
+      ]
+    },
+    {
+      "id": "yanbo_ferry",
+      "name": "煙波渡",
+      "subtitle": "江畔古渡・豪傑雲集",
+      "x": 0.66,
+      "y": 0.68,
+      "icon": "⛵",
+      "description": "霧氣氤氳的江畔渡口，往來商旅與浪跡江湖的刀客常在此飲酒論劍。",
+      "actions": [
+        {
+          "id": "meet_kuangsheng",
+          "label": "與酒攤豪客「鐵狂生」對飲切磋",
+          "description": "挑戰鐵狂生，勝出後可獲得《破浪刀訣》並邀請他入隊！",
+          "type": "dialog",
+          "hideIfFlag": "defeated_kuangsheng",
+          "speaker": "鐵狂生",
+          "portrait": "./assets/portrait-kuangsheng.jpg",
+          "text": "「哈哈！這位小兄弟眼神挺銳利啊！光喝酒沒意思，敢不敢跟我過兩招？贏了我，這卷《破浪刀訣》歸你，我老鐵還跟你走！」",
+          "choices": [
+            {
+              "label": "爽快應戰！（進入單挑切磋）",
+              "startBattleId": "kuangsheng_spar",
+              "nextText": "「好！看刀！」"
+            },
+            {
+              "label": "請他喝一壇好酒（花費 30 兩，道德 +3）",
+              "silverDelta": -30,
+              "moralityDelta": 3,
+              "nextSpeaker": "鐵狂生",
+              "nextPortrait": "./assets/portrait-kuangsheng.jpg",
+              "nextText": "「夠意思！什麼時候想切磋了隨時來找我！」"
+            }
+          ]
+        },
+        {
+          "id": "recruit_kuangsheng",
+          "label": "邀請鐵狂生加入隊伍",
+          "description": "既然已經以武會友，邀他同行共闖江湖吧！",
+          "type": "dialog",
+          "reqFlag": "defeated_kuangsheng",
+          "hideIfFlag": "recruited_kuangsheng",
+          "speaker": "鐵狂生",
+          "portrait": "./assets/portrait-kuangsheng.jpg",
+          "text": "「說到做到！以後前鋒衝陣的事就包在老鐵身上！」",
+          "choices": [
+            {
+              "label": "歡迎入隊！（鐵狂生加入隊伍）",
+              "recruitId": "kuangsheng",
+              "setFlag": "recruited_kuangsheng",
+              "nextSpeaker": "鐵狂生",
+              "nextPortrait": "./assets/portrait-kuangsheng.jpg",
+              "nextText": "「走吧，咱們去會會黑風寨那群傢伙！」"
+            }
+          ]
+        },
+        {
+          "id": "meet_wuhen",
+          "label": "【暗影事件】碼頭暗巷的銀髮刺客「墨無痕」",
+          "description": "邪派高手墨無痕現身渡口。道德 ≤ 45 可直接結盟，否則須以實力壓服。",
+          "type": "dialog",
+          "hideIfFlag": "recruited_wuhen",
+          "speaker": "墨無痕",
+          "portrait": "./assets/portrait-wuhen.jpg",
+          "text": "「哼……江湖上那些滿口仁義道德的偽君子最令人作嘔。你呢？若你不拘正邪，或許我們能合作；不然，就用兵刃說話。」",
+          "choices": [
+            {
+              "label": "以武力正面對決，勝者為王！（進入強敵戰）",
+              "startBattleId": "wuhen_duel_battle",
+              "nextText": "「正合我意，接招吧。」"
+            },
+            {
+              "label": "表示不拘正邪，邀其同行（道德 -8，直接結盟）",
+              "moralityDelta": -8,
+              "recruitId": "wuhen",
+              "setFlag": "recruited_wuhen",
+              "giveItemId": "manual_youming",
+              "nextSpeaker": "墨無痕",
+              "nextPortrait": "./assets/portrait-wuhen.jpg",
+              "nextText": "「爽快。這卷《幽冥影殺錄》順便給你，別拖我後腿。」"
+            }
+          ]
+        },
+        {
+          "id": "recruit_wuhen_after",
+          "label": "收服墨無痕入隊",
+          "description": "你已在對決中贏得墨無痕的認可。",
+          "type": "dialog",
+          "reqFlag": "defeated_wuhen",
+          "hideIfFlag": "recruited_wuhen",
+          "speaker": "墨無痕",
+          "portrait": "./assets/portrait-wuhen.jpg",
+          "text": "「我言出必行。從現在起，你的背後由我的暗刃守著。」",
+          "choices": [
+            {
+              "label": "邀請墨無痕入隊",
+              "recruitId": "wuhen",
+              "setFlag": "recruited_wuhen",
+              "nextSpeaker": "墨無痕",
+              "nextPortrait": "./assets/portrait-wuhen.jpg",
+              "nextText": "「出發吧。」"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "taixuan_sect",
+      "name": "太玄劍派",
+      "subtitle": "名門正派・雲海劍閣",
+      "x": 0.42,
+      "y": 0.25,
+      "icon": "⚔️",
+      "description": "矗立於雲霧雪峰之上的百年劍道聖地，門規森嚴，極重視武林同道的俠義品格。",
+      "actions": [
+        {
+          "id": "meet_qingshuang",
+          "label": "拜會首席女弟子「沈清霜」（需道德 ≥ 55）",
+          "description": "品行端正的俠客可邀請沈清霜同行，共抗邪道。",
+          "type": "dialog",
+          "hideIfFlag": "recruited_qingshuang",
+          "minMorality": 55,
+          "speaker": "沈清霜",
+          "portrait": "./assets/portrait-qingshuang.jpg",
+          "text": "「久聞少俠俠義之名，清霜奉掌門之命下山歷練，正欲尋一位志同道合的夥伴共除黑風寨之患。」",
+          "choices": [
+            {
+              "label": "邀沈清霜結伴同行（道德 +5，沈清霜加入隊伍）",
+              "moralityDelta": 5,
+              "recruitId": "qingshuang",
+              "setFlag": "recruited_qingshuang",
+              "nextSpeaker": "沈清霜",
+              "nextPortrait": "./assets/portrait-qingshuang.jpg",
+              "nextText": "「太玄流雲劍必不負所託，我們這便啟程吧。」"
+            }
+          ]
+        },
+        {
+          "id": "qingshuang_reject",
+          "label": "拜會「沈清霜」（目前道德不足 55）",
+          "description": "沈清霜對你的江湖風評尚有顧慮，行俠仗義提升道德後再來吧。",
+          "type": "dialog",
+          "hideIfFlag": "recruited_qingshuang",
+          "maxMorality": 54,
+          "speaker": "沈清霜",
+          "portrait": "./assets/portrait-qingshuang.jpg",
+          "text": "「少俠武藝雖佳，但江湖傳聞你行事略顯偏激。若能多行義舉（道德達 55 以上），清霜定當傾力相助。」",
+          "choices": [
+            {
+              "label": "拱手告辭，改日再訪",
+              "nextText": "你向沈清霜拱手一禮，轉身下山。"
+            }
+          ]
+        },
+        {
+          "id": "challenge_grandmaster",
+          "label": "【終極試煉】向太玄劍尊請教劍道",
+          "description": "挑戰當世宗師太玄劍尊！勝出可獲得鎮世心法《九轉歸元經》與太玄青玉令。",
+          "type": "battle",
+          "battleId": "taixuan_final"
+        }
+      ]
+    },
+    {
+      "id": "cold_cave",
+      "name": "寒潭古洞",
+      "subtitle": "冰封秘境・絕學藏處",
+      "x": 0.72,
+      "y": 0.36,
+      "icon": "❄️",
+      "description": "深藏於東麓竹林盡頭的幽深冰洞，傳說前代武學奇才曾在此留下陰柔掌法秘笈。",
+      "actions": [
+        {
+          "id": "cave_battle",
+          "label": "深入古洞，挑戰寒潭守秘人",
+          "description": "通過古洞試煉可奪得《玄冰掌譜》與珍稀丹藥！",
+          "type": "battle",
+          "battleId": "cave_trial"
+        }
+      ]
+    },
+    {
+      "id": "heifeng_fort",
+      "name": "黑風寨",
+      "subtitle": "險峻匪巢・赤鬼盤踞",
+      "x": 0.84,
+      "y": 0.22,
+      "icon": "🔥",
+      "description": "依險峰而建的堅固寨壘，惡名昭彰的赤鬼寨主率領眾匪盤踞於此，劫掠四方。",
+      "actions": [
+        {
+          "id": "heifeng_battle",
+          "label": "【主線決戰】殺入黑風寨，討伐赤鬼寨主",
+          "description": "正面迎戰黑風寨主力！勝利可獲得至陽絕學《烈山焚陽錄》與大量銀兩、道德值。",
+          "type": "battle",
+          "battleId": "heifeng_assault"
+        }
+      ]
+    }
+  ]
+}

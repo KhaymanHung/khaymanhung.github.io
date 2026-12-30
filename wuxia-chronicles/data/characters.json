@@ -1,0 +1,384 @@
+{
+  "protagonist": {
+    "id": "protagonist",
+    "name": "林辰",
+    "title": "初出茅廬的少俠",
+    "portrait": "./assets/portrait-protagonist.jpg",
+    "bio": "自幼於青雲山下隨師父習武，懷抱一柄青鋒與一顆俠心踏入江湖。資質上佳，內力調和，可兼修陰陽各派絕學。",
+    "level": 1,
+    "exp": 0,
+    "hp": 210,
+    "mp": 120,
+    "energy": "balanced",
+    "stats": {
+      "maxHp": 210,
+      "maxMp": 120,
+      "atk": 46,
+      "def": 34,
+      "qinggong": 42,
+      "medical": 18,
+      "poison": 10,
+      "fist": 32,
+      "sword": 40,
+      "saber": 20,
+      "aptitude": 76
+    },
+    "skills": [
+      { "skillId": "basic_fist", "level": 2, "exp": 0 },
+      { "skillId": "qingyun_sword", "level": 1, "exp": 0 }
+    ],
+    "equippedManualId": "manual_qingyun",
+    "manualExp": 0,
+    "isProtagonist": true
+  },
+  "companions": {
+    "qingshuang": {
+      "id": "qingshuang",
+      "name": "沈清霜",
+      "title": "太玄劍派首席女弟子",
+      "portrait": "./assets/portrait-qingshuang.jpg",
+      "bio": "性情清冷而心懷正氣，擅長陰柔流雲劍法。只願與品行端正（道德 ≥ 55）的俠客並肩同行。",
+      "level": 3,
+      "exp": 0,
+      "hp": 230,
+      "mp": 180,
+      "energy": "yin",
+      "stats": {
+        "maxHp": 230,
+        "maxMp": 180,
+        "atk": 54,
+        "def": 38,
+        "qinggong": 52,
+        "medical": 25,
+        "poison": 10,
+        "fist": 25,
+        "sword": 62,
+        "saber": 15,
+        "aptitude": 82
+      },
+      "skills": [
+        { "skillId": "qingyun_sword", "level": 3, "exp": 0 },
+        { "skillId": "taixuan_sword", "level": 2, "exp": 0 }
+      ],
+      "equippedManualId": null,
+      "manualExp": 0
+    },
+    "kuangsheng": {
+      "id": "kuangsheng",
+      "name": "鐵狂生",
+      "title": "浪跡天涯的豪爽刀客",
+      "portrait": "./assets/portrait-kuangsheng.jpg",
+      "bio": "嗜酒好戰、講義氣的直爽漢子，一手破浪狂刀剛猛無匹，只要痛快切磋一場便願意入隊相助。",
+      "level": 3,
+      "exp": 0,
+      "hp": 295,
+      "mp": 130,
+      "energy": "yang",
+      "stats": {
+        "maxHp": 295,
+        "maxMp": 130,
+        "atk": 62,
+        "def": 46,
+        "qinggong": 38,
+        "medical": 10,
+        "poison": 5,
+        "fist": 45,
+        "sword": 20,
+        "saber": 65,
+        "aptitude": 65
+      },
+      "skills": [
+        { "skillId": "basic_fist", "level": 3, "exp": 0 },
+        { "skillId": "polang_saber", "level": 2, "exp": 0 }
+      ],
+      "equippedManualId": null,
+      "manualExp": 0
+    },
+    "miaoyin": {
+      "id": "miaoyin",
+      "name": "蘇妙音",
+      "title": "聽雨軒醫毒雙絕",
+      "portrait": "./assets/portrait-miaoyin.jpg",
+      "bio": "精研岐黃醫道與奇門草毒，既能於戰場妙手回春，亦能以毒霧困敵，是隊伍不可或缺的靈魂人物。",
+      "level": 2,
+      "exp": 0,
+      "hp": 195,
+      "mp": 210,
+      "energy": "balanced",
+      "stats": {
+        "maxHp": 195,
+        "maxMp": 210,
+        "atk": 40,
+        "def": 34,
+        "qinggong": 48,
+        "medical": 70,
+        "poison": 58,
+        "fist": 30,
+        "sword": 25,
+        "saber": 10,
+        "aptitude": 85
+      },
+      "skills": [
+        { "skillId": "huichun_heal", "level": 3, "exp": 0 },
+        { "skillId": "duwu_mist", "level": 2, "exp": 0 }
+      ],
+      "equippedManualId": null,
+      "manualExp": 0
+    },
+    "wuhen": {
+      "id": "wuhen",
+      "name": "墨無痕",
+      "title": "幽冥閣孤影刺客",
+      "portrait": "./assets/portrait-wuhen.jpg",
+      "bio": "行蹤飄忽的邪派高手，輕功冠絕群雄、出手狠辣附毒。鄙夷虛偽名門，唯對行事果決狠辣（道德 ≤ 45）或實力壓服他之人另眼相看。",
+      "level": 4,
+      "exp": 0,
+      "hp": 250,
+      "mp": 195,
+      "energy": "yin",
+      "stats": {
+        "maxHp": 250,
+        "maxMp": 195,
+        "atk": 66,
+        "def": 36,
+        "qinggong": 68,
+        "medical": 15,
+        "poison": 64,
+        "fist": 42,
+        "sword": 50,
+        "saber": 30,
+        "aptitude": 88
+      },
+      "skills": [
+        { "skillId": "youming_blade", "level": 3, "exp": 0 },
+        { "skillId": "xuanbing_palm", "level": 2, "exp": 0 }
+      ],
+      "equippedManualId": null,
+      "manualExp": 0
+    }
+  },
+  "enemies": {
+    "bandit_grunt": {
+      "id": "bandit_grunt",
+      "name": "黑風寨嘍囉",
+      "title": "綠林匪徒",
+      "portrait": "./assets/portrait-bandit.jpg",
+      "bio": "盤踞在青雲鎮周邊的惡霸山賊。",
+      "level": 1,
+      "exp": 0,
+      "hp": 115,
+      "mp": 50,
+      "energy": "yang",
+      "stats": {
+        "maxHp": 115,
+        "maxMp": 50,
+        "atk": 34,
+        "def": 22,
+        "qinggong": 30,
+        "medical": 0,
+        "poison": 5,
+        "fist": 25,
+        "sword": 15,
+        "saber": 30,
+        "aptitude": 40
+      },
+      "skills": [{ "skillId": "basic_fist", "level": 1, "exp": 0 }],
+      "equippedManualId": null,
+      "manualExp": 0,
+      "isEnemy": true
+    },
+    "bandit_saber": {
+      "id": "bandit_saber",
+      "name": "黑風精銳刀客",
+      "title": "黑風寨頭目",
+      "portrait": "./assets/portrait-bandit.jpg",
+      "bio": "精通狂刀的精銳山賊，刀法兇悍。",
+      "level": 3,
+      "exp": 0,
+      "hp": 175,
+      "mp": 90,
+      "energy": "yang",
+      "stats": {
+        "maxHp": 175,
+        "maxMp": 90,
+        "atk": 48,
+        "def": 32,
+        "qinggong": 36,
+        "medical": 0,
+        "poison": 10,
+        "fist": 30,
+        "sword": 20,
+        "saber": 48,
+        "aptitude": 50
+      },
+      "skills": [
+        { "skillId": "basic_fist", "level": 2, "exp": 0 },
+        { "skillId": "polang_saber", "level": 1, "exp": 0 }
+      ],
+      "equippedManualId": null,
+      "manualExp": 0,
+      "isEnemy": true
+    },
+    "bandit_boss": {
+      "id": "bandit_boss",
+      "name": "赤鬼寨主",
+      "title": "黑風寨大當家",
+      "portrait": "./assets/portrait-bandit.jpg",
+      "bio": "橫行一方的惡煞大當家，手中狂刀染血無數。",
+      "level": 5,
+      "exp": 0,
+      "hp": 340,
+      "mp": 180,
+      "energy": "yang",
+      "stats": {
+        "maxHp": 340,
+        "maxMp": 180,
+        "atk": 68,
+        "def": 46,
+        "qinggong": 44,
+        "medical": 0,
+        "poison": 20,
+        "fist": 50,
+        "sword": 20,
+        "saber": 72,
+        "aptitude": 60
+      },
+      "skills": [
+        { "skillId": "polang_saber", "level": 4, "exp": 0 },
+        { "skillId": "lieshan_palm", "level": 2, "exp": 0 }
+      ],
+      "equippedManualId": null,
+      "manualExp": 0,
+      "isEnemy": true
+    },
+    "kuangsheng_duel": {
+      "id": "kuangsheng_duel",
+      "name": "鐵狂生",
+      "title": "浪跡天涯的豪爽刀客",
+      "portrait": "./assets/portrait-kuangsheng.jpg",
+      "bio": "與你以武會友的豪爽刀客。",
+      "level": 3,
+      "exp": 0,
+      "hp": 230,
+      "mp": 130,
+      "energy": "yang",
+      "stats": {
+        "maxHp": 230,
+        "maxMp": 130,
+        "atk": 50,
+        "def": 42,
+        "qinggong": 38,
+        "medical": 10,
+        "poison": 5,
+        "fist": 45,
+        "sword": 20,
+        "saber": 65,
+        "aptitude": 65
+      },
+      "skills": [
+        { "skillId": "basic_fist", "level": 3, "exp": 0 },
+        { "skillId": "polang_saber", "level": 2, "exp": 0 }
+      ],
+      "equippedManualId": null,
+      "manualExp": 0,
+      "isEnemy": true
+    },
+    "cave_guardian": {
+      "id": "cave_guardian",
+      "name": "寒潭隱俠",
+      "title": "古洞守秘人",
+      "portrait": "./assets/portrait-wuhen.jpg",
+      "bio": "守護寒潭古洞百年秘笈的隱世高手，掌帶玄冰寒氣。",
+      "level": 4,
+      "exp": 0,
+      "hp": 265,
+      "mp": 190,
+      "energy": "yin",
+      "stats": {
+        "maxHp": 265,
+        "maxMp": 190,
+        "atk": 58,
+        "def": 42,
+        "qinggong": 52,
+        "medical": 20,
+        "poison": 30,
+        "fist": 65,
+        "sword": 45,
+        "saber": 20,
+        "aptitude": 75
+      },
+      "skills": [
+        { "skillId": "xuanbing_palm", "level": 3, "exp": 0 },
+        { "skillId": "taixuan_sword", "level": 2, "exp": 0 }
+      ],
+      "equippedManualId": null,
+      "manualExp": 0,
+      "isEnemy": true
+    },
+    "wuhen_duel": {
+      "id": "wuhen_duel",
+      "name": "墨無痕",
+      "title": "幽冥閣孤影刺客",
+      "portrait": "./assets/portrait-wuhen.jpg",
+      "bio": "試探你實力的幽冥刺客。",
+      "level": 4,
+      "exp": 0,
+      "hp": 310,
+      "mp": 195,
+      "energy": "yin",
+      "stats": {
+        "maxHp": 310,
+        "maxMp": 195,
+        "atk": 66,
+        "def": 36,
+        "qinggong": 68,
+        "medical": 15,
+        "poison": 64,
+        "fist": 42,
+        "sword": 50,
+        "saber": 30,
+        "aptitude": 88
+      },
+      "skills": [
+        { "skillId": "youming_blade", "level": 3, "exp": 0 },
+        { "skillId": "xuanbing_palm", "level": 2, "exp": 0 }
+      ],
+      "equippedManualId": null,
+      "manualExp": 0,
+      "isEnemy": true
+    },
+    "sword_master": {
+      "id": "sword_master",
+      "name": "太玄劍尊",
+      "title": "當世劍道宗師",
+      "portrait": "./assets/portrait-qingshuang.jpg",
+      "bio": "太玄劍派掌門，以切磋試煉衡量後輩心性與武學造詣。",
+      "level": 6,
+      "exp": 0,
+      "hp": 420,
+      "mp": 260,
+      "energy": "balanced",
+      "stats": {
+        "maxHp": 420,
+        "maxMp": 260,
+        "atk": 78,
+        "def": 56,
+        "qinggong": 62,
+        "medical": 40,
+        "poison": 15,
+        "fist": 65,
+        "sword": 88,
+        "saber": 50,
+        "aptitude": 95
+      },
+      "skills": [
+        { "skillId": "taixuan_sword", "level": 5, "exp": 0 },
+        { "skillId": "lieshan_palm", "level": 3, "exp": 0 },
+        { "skillId": "jiuzhuan_xinfa", "level": 3, "exp": 0 }
+      ],
+      "equippedManualId": null,
+      "manualExp": 0,
+      "isEnemy": true
+    }
+  }
+}

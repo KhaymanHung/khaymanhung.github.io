@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "title": "劍影江湖錄",
+    "subtitle": "OPEN-WORLD WUXIA TACTICAL RPG",
+    "description": "承襲經典開放世界武俠精神・高解析日系繪本畫風。\n自由探索山河據點、結交正邪豪俠、修練百派秘笈，以方格戰棋走出屬於你的武道傳奇。",
+    "titleBg": "./assets/title-bg.jpg",
+    "defaultBattleBg": "./assets/battle-bg-bamboo.jpg"
+  },
+  "initialState": {
+    "protagonistId": "protagonist",
+    "silver": 150,
+    "morality": 50,
+    "reputation": 0,
+    "day": 1,
+    "playerX": 0.28,
+    "playerY": 0.56,
+    "inventory": [
+      { "itemId": "jinchuang_yao", "quantity": 3 },
+      { "itemId": "xiaohuan_dan", "quantity": 2 },
+      { "itemId": "jiedu_dan", "quantity": 2 },
+      { "itemId": "manual_qingyun", "quantity": 1 }
+    ],
+    "log": ["你背起長劍離開青雲山，正式踏入波譎雲詭的江湖。"]
+  },
+  "introDialog": {
+    "speaker": "林辰",
+    "portrait": "./assets/portrait-protagonist.jpg",
+    "text": "「師父說，真正的武學不在山門之內，而在江湖歷練之中。先去青雲鎮打聽消息，再沿著山河遍訪名宿、收集秘笈吧！」",
+    "choices": [
+      {
+        "label": "踏入江湖！（點擊地圖據點或按 WASD 自由移動）",
+        "nextText": ""
+      }
+    ]
+  },
+  "shopItems": [
+    "jinchuang_yao",
+    "xiaohuan_dan",
+    "jiedu_dan",
+    "jiuhua_pill",
+    "manual_qingyun",
+    "manual_polang"
+  ],
+  "moralityTiers": [
+    { "min": 75, "label": "一代大俠" },
+    { "min": 55, "label": "正道俠客" },
+    { "min": 40, "label": "不拘正邪" },
+    { "min": 20, "label": "亦正亦邪" },
+    { "min": 0, "label": "魔道梟雄" }
+  ]
+}
